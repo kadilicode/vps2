@@ -1,0 +1,14 @@
+# KADILI NET - Apache Config
+Options -Indexes
+ServerSignature Off
+
+# Block direct access to includes
+<FilesMatch "\.(sql|log|env)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Pretty URLs (optional)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
